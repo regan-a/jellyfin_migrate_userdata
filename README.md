@@ -50,7 +50,7 @@ Or clone the repository:
 
 ```bash
 git clone https://github.com/regan-a/jellyfin_migrate_userdata.git
-cd <your-repo>
+cd jellyfin_migrate_userdata
 ```
 
 ---
