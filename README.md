@@ -4,6 +4,8 @@ A Python script to migrate a user's watched data from one Jellyfin server to ano
 
 > **Jellyfin 10.11+ only.** This script targets the `jellyfin.db` database introduced in Jellyfin 10.11. It will not work with older versions that used `library.db`.
 
+> This script has been used with success with Jellyfin 10.11.8 databases. Your mileage may vary.
+
 ---
 
 ## What it migrates
@@ -41,13 +43,13 @@ This applies to all media types — movies, TV episodes, music, etc.
 No installation required. Just download the script:
 
 ```bash
-curl -O https://raw.githubusercontent.com/<your-username>/<your-repo>/main/migrate_jellyfin_watched.py
+curl -O https://raw.githubusercontent.com/regan-a/jellyfin_migrate_userdata/main/jellyfin_migrate_userdata.py
 ```
 
 Or clone the repository:
 
 ```bash
-git clone https://github.com/<your-username>/<your-repo>.git
+git clone https://github.com/regan-a/jellyfin_migrate_userdata.git
 cd <your-repo>
 ```
 
@@ -73,13 +75,13 @@ cd <your-repo>
 List users on the source server:
 
 ```bash
-python migrate_jellyfin_watched.py --old-db /path/to/old/jellyfin.db --list-users
+python jellyfin_migrate_userdata.py --old-db /path/to/old/jellyfin.db --list-users
 ```
 
 List users on the destination server:
 
 ```bash
-python migrate_jellyfin_watched.py \
+python jellyfin_migrate_userdata.py \
   --old-db /path/to/old/jellyfin.db \
   --new-db /path/to/new/jellyfin.db \
   --list-users-new
@@ -94,7 +96,7 @@ If both servers access the same media share but mount it under different local p
 To auto-detect the difference:
 
 ```bash
-python migrate_jellyfin_watched.py \
+python jellyfin_migrate_userdata.py \
   --old-db /path/to/old/jellyfin.db \
   --new-db /path/to/new/jellyfin.db \
   --detect-remaps
@@ -107,7 +109,7 @@ This scans both databases, matches filenames found on both servers, and prints s
 Preview what will be migrated without writing anything:
 
 ```bash
-python migrate_jellyfin_watched.py \
+python jellyfin_migrate_userdata.py \
   --old-db /path/to/old/jellyfin.db \
   --new-db /path/to/new/jellyfin.db \
   --old-user "Alice" \
@@ -118,7 +120,7 @@ python migrate_jellyfin_watched.py \
 ### Step 4 — Migrate
 
 ```bash
-python migrate_jellyfin_watched.py \
+python jellyfin_migrate_userdata.py \
   --old-db /path/to/old/jellyfin.db \
   --new-db /path/to/new/jellyfin.db \
   --old-user "Alice" \
