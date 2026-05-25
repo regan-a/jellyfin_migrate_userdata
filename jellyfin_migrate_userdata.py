@@ -528,9 +528,12 @@ def migrate(
         custom_key = rec.get("CustomDataKey") or ""
         custom_key_norm = custom_key.lower().replace("-", "")
         if custom_key_norm == old_item_norm:
-            custom_data_key = new_item_id
+            # This key is the old item GUID — remap to new item GUID.
+            # Lowercase to match how Jellyfin stores it natively.
+            custom_data_key = new_item_id.lower()
             key_remapped = True
         else:
+            # External ID (TVDB, IMDB, etc.) — leave unchanged.
             custom_data_key = custom_key
             key_remapped = False
 
