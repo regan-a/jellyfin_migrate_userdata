@@ -521,6 +521,19 @@ def migrate(
             counters["no_match"] += 1
             continue
 
+        # If the CustomDataKey is the old item's GUID, remap it to the new
+        # item's GUID. Other key types (TVDB IDs, IMDB IDs, etc.) are the
+        # same on both servers and are left unchanged.
+        old_item_norm = str(rec.get("ItemId", "")).lower().replace("-", "")
+        custom_key = rec.get("CustomDataKey") or ""
+        custom_key_norm = custom_key.lower().replace("-", "")
+        if custom_key_norm == old_item_norm:
+            custom_data_key = new_item_id
+            key_remapped = True
+        else:
+            custom_data_key = custom_key
+            key_remapped = False
+
         if verbose or dry_run:
             label = "Would migrate" if dry_run else "Migrating"
             if was_remapped:
@@ -528,6 +541,8 @@ def migrate(
                 print(f"              → {remapped_path}")
             else:
                 print(f"  [{label}] {original_path}")
+            if key_remapped and verbose:
+                print(f"              key remapped: {custom_key} → {new_item_id}")
 
         if dry_run:
             counters["migrated"] += 1
@@ -555,7 +570,7 @@ def migrate(
                 (
                     new_item_id,
                     new_user_id,
-                    rec.get("CustomDataKey"),
+                    custom_data_key,
                     rec.get("Played"),
                     rec.get("PlayCount"),
                     rec.get("IsFavorite"),
